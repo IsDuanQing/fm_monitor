@@ -4,6 +4,7 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <QSqlError>
+#include <QtGlobal>
 
 database::database(QWidget *parent) :
     QWidget(parent),
@@ -15,7 +16,7 @@ database::database(QWidget *parent) :
     db.setPort(3306);
     db.setDatabaseName("sensordata");
     db.setUserName("root");
-    db.setPassword("123123");
+    db.setPassword(QString::fromUtf8(qgetenv("FM_MONITOR_MYSQL_PASSWORD")));
     bool ok = db.open();
     if (ok){
        // QMessageBox::information(this, "infor", "success");
