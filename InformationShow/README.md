@@ -70,13 +70,21 @@ mingw32-make
 
 ## 数据库配置
 
-当前数据库连接参数写死在 `database.cpp` 中：
+默认连接参数如下：
 
 - Host: `127.0.0.1`
 - Port: `3306`
 - Database: `sensordata`
 - User: `root`
-- Password: `123123`
+- Password: 从本地环境变量 `FM_MONITOR_MYSQL_PASSWORD` 读取
+
+在 Qt Creator 的运行环境中设置 `FM_MONITOR_MYSQL_PASSWORD`，或在启动程序前通过 PowerShell 设置：
+
+```powershell
+$env:FM_MONITOR_MYSQL_PASSWORD = '<YOUR_MYSQL_PASSWORD>'
+```
+
+将占位符替换为自己的 MySQL 密码，不要把实际密码提交到仓库。
 
 请先确保本地 MySQL 中已存在对应数据库和数据表，并且 Qt 能正确加载 `QMYSQL` 驱动。
 
@@ -92,7 +100,7 @@ mingw32-make
 
 ## 已知注意事项
 
-- 当前数据库配置为硬编码，不适合直接用于生产环境
+- 主机、端口、库名和用户名仍为本地开发默认值，不适合直接用于生产环境
 - 调试发送、数据解析和数据库查询逻辑仍有进一步优化空间
 - 工程中存在 `.pro.user` 文件，这通常是本地 Qt Creator 配置，不建议作为协作时的核心配置文件依赖
 
